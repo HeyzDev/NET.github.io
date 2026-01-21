@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="skebob (1).png" type="image/x-icon" />
+  <title>$СКЕБОБ</title>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <img src="skebob (1).png" alt="avatar" />
+      <div class="brand">СКЕБОБ</div>
+    </div>
+
+    <div class="navbar-right">
+      <a href="#"><button class="btn btn-buy">КУПИТЬ</button></a>
+      <a href="https://t.me"><button class="btn btn-telegram">ТЕЛЕГРАМ</button></a>
+      <a href="https://t.me"><button class="btn btn-bot">БОТ</button></a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="text-box">
+      <p><strong>Скебоб</strong> — это забавная и чудаковатая птица, похожая на мультипликационную ворону. У неё круглое туловище, длинный массивный клюв и торчащие взъерошенные перья. Птичка стала звездой Сети и главным героем многочисленных вирусных роликов, в которых она устраивает смешные выходки и попадает в комичные ситуации.</p>
+
+      <p>Автором персонажа является американская художница <strong>Джен Норпхен</strong>, которая создает различные фигурки из высушенной декоративной тыквы.</p>
+
+      <p>Еще в <strong>2015 году</strong> она опубликовала в <strong>Instagram</strong> картинку с двумя забавными птичками из тыквы, подписав фото «Вороны».</p>
+
+      <p>Спустя два года, <strong>в 2017-м</strong>, Джен Норпхен разместила на <strong>Pinterest</strong> изображение еще одной своей работы — с подписью: <strong>«Домашний ворон… Такой должен быть у каждого»</strong>. И вот этот ворон уже и есть вылитый Скебоб, каким сейчас он вирусится в Сети.</p>
+
+      <p>После <strong>2017 года</strong> никто особо не обращал внимания на взъерошенную птицу, пока пользователь под ником <strong>Eroosio</strong> не опубликовал в марте 2024 года на платформе <strong>SoundCloud</strong> трек <em>«4Пенопластырь клубняк 2008»</em> с иллюстрацией тыквенной вороны и подписью <strong>«Скебоб»</strong>.</p>
+
+      <p>С конца июня Скебоба стали делать героем разных мемов — как на изображениях, так и на видео. При помощи нейросетей появились многочисленные мемные композиции, в них Скебоб играет в Dota, превращается в байкера, сражается с бабушками, покоряет космос и совершает много других забавных или абсурдных поступков.</p>
+
+    </div>
+
+    <div class="video-box">
+       <img id="random-image" alt="Скебоб" class="image-replacement" />
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <div class="center-title">$СКЕБОБ</div>
+
+  <div class="separator1"></div>
+
+<div class="features">
+  <div class="feature-row">
+    <div class="feature-box">
+      Ликвидность сожжена
+      <img class="feature-icon inside" src="checkbox.png" alt="галочка" />
+    </div>
+    <img class="feature-icon outside" src="checkbox.png" alt="галочка" />
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-box">
+      Права отозваны
+      <img class="feature-icon inside" src="checkbox.png" alt="галочка" />
+    </div>
+    <img class="feature-icon outside" src="checkbox.png" alt="галочка" />
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-box">
+      Безопасный контракт
+      <img class="feature-icon inside" src="checkbox.png" alt="галочка" />
+    </div>
+    <img class="feature-icon outside" src="checkbox.png" alt="галочка" />
+  </div>
+</div>
+<div class="copy-box" id="copyBox">
+  <span class="token-text">EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT</span>
+  <img id="copy-icon" src="copy.png" alt="copy" />
+</div>
+<div class="copy-confirm" id="copyConfirm"></div>
+
+<script>
+(function(){
+  const copyBox = document.getElementById('copyBox');
+  const copyIcon = document.getElementById('copy-icon');
+  const copyConfirm = document.getElementById('copyConfirm');
+  const tokenValue = copyBox.querySelector('.token-text').textContent.trim();
+
+  function showConfirmation(text) {
+    copyConfirm.textContent = text;
+    copyConfirm.classList.add('visible');
+    setTimeout(() => copyConfirm.classList.remove('visible'), 1800);
+  }
+
+  function animateIcon() {
+    const orig = "copy.png";
+    const check = "copycheck.png";
+
+    copyIcon.style.transition = "opacity 0.18s ease";
+    copyIcon.style.opacity = 0;
+
+    setTimeout(() => { 
+        copyIcon.src = check;
+        copyIcon.style.opacity = 1; 
+    }, 160);
+
+    setTimeout(() => {
+        copyIcon.style.opacity = 0;
+        setTimeout(() => { 
+            copyIcon.src = orig;
+            copyIcon.style.opacity = 1; 
+        }, 160);
+    }, 1700);
+  }
+
+  function fallbackCopy() {
+    const ta = document.createElement('textarea');
+    ta.value = tokenValue;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyToClipboard() {
+    let success = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(tokenValue).then(() => {
+          success = true;
+          animateIcon();
+          showConfirmation("Скопировано!");
+        }).catch(() => {
+          fallbackCopy();
+          animateIcon();
+          showConfirmation("Скопировано!");
+        });
+        return;
+      } else {
+        fallbackCopy();
+        success = true;
+      }
+    } catch (e) {
+      fallbackCopy();
+      success = true;
+    }
+    if (success) {
+      animateIcon();
+      showConfirmation("Скопировано!");
+    } else {
+      showConfirmation("Ошибка копирования");
+    }
+  }
+
+  copyBox.addEventListener('click', copyToClipboard);
+  copyBox.addEventListener('touchend', function(e){
+    e.preventDefault(); 
+    copyToClipboard();
+  }, { passive: false });
+})();
+</script>
+<script>
+        const images = [
+            'https://cdn.joincommunity.xyz/not-site/meme11.jpeg',
+            'https://cdn.joincommunity.xyz/not-site/meme13.jpeg',
+            'https://cdn.joincommunity.xyz/not-site/meme15.jpeg'
+        ];
+
+        const randomIndex = Math.floor(Math.random() * images.length);
+        document.getElementById('random-image').src = images[randomIndex];
+    </script>
+</body>
+</html>
